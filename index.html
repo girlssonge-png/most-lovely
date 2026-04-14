@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Amazing Family Website</title>
+<style>
+/* --- General Styles --- */
+body { margin:0; font-family:'Arial',sans-serif; background:#f9f9f9; color:#333; }
+a { text-decoration:none; color:#0077cc; }
+h1,h2,h3 { text-align:center; }
+
+/* --- Header --- */
+header {
+    background: linear-gradient(90deg,#6a11cb,#2575fc);
+    color:white; padding:50px 20px;
+}
+header h1 { font-size:3em; }
+header p { font-size:1.2em; }
+
+/* --- Navigation --- */
+nav { display:flex; justify-content:center; background:#fff; box-shadow:0 3px 6px #aaa; }
+nav a { margin:15px 20px; font-weight:bold; color:#333; transition:0.3s; }
+nav a:hover { color:#2575fc; }
+
+/* --- Section --- */
+section { padding:50px 20px; max-width:1000px; margin:auto; }
+#about p { text-align:center; font-size:1.1em; line-height:1.6em; }
+
+/* --- Family Members Cards --- */
+.members-container { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; }
+.member-card {
+    background:#fff; padding:20px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    width:200px; text-align:center; transition: transform 0.3s;
+}
+.member-card img { width:100%; border-radius:50%; }
+.member-card:hover { transform:translateY(-10px); }
+
+/* --- Gallery Slideshow --- */
+.slideshow-container { position:relative; max-width:800px; margin:auto; overflow:hidden; border-radius:15px; }
+.slides { display:none; width:100%; border-radius:15px; }
+.fade { animation:fadeEffect 3s infinite; }
+@keyframes fadeEffect { 0%,100% {opacity:0;} 25%,75% {opacity:1;} }
+
+/* --- Interactive Family Tree --- */
+.tree { display:flex; justify-content:center; flex-wrap:wrap; margin-top:40px; }
+.tree ul { padding-top:20px; display:flex; justify-content:center; flex-wrap:wrap; }
+.tree li { list-style:none; text-align:center; margin:20px; position:relative; }
+.tree li::before, .tree li::after {
+    content:''; position:absolute; top:0; right:50%; border-top:2px solid #2575fc; width:50%; height:20px;
+}
+.tree li::after { right:auto; left:50%; border-left:2px solid #2575fc; }
+.tree li:only-child::before, .tree li:only-child::after { display:none; }
+.tree li div {
+    border:2px solid #2575fc; padding:10px; border-radius:10px; display:inline-block;
+    background:#fff; cursor:pointer; transition: transform 0.3s, background 0.3s; width:140px;
+}
+.tree li div:hover { transform:scale(1.1); background:#2575fc; color:white; }
+
+/* --- Member Info Popup --- */
+.member-popup {
+    display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+    background:white; padding:30px; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    z-index:1000; max-width:300px; text-align:center;
+}
+.member-popup img { width:100px; border-radius:50%; margin-bottom:15px; }
+.member-popup h3 { margin:10px 0 5px; }
+.member-popup p { font-size:0.95em; line-height:1.4em; }
+.close-btn { margin-top:15px; padding:8px 15px; border:none; border-radius:8px; background:#2575fc; color:white; cursor:pointer; }
+.close-btn:hover { background:#6a11cb; }
+
+/* --- Overlay --- */
+.overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:999; }
+
+/* --- Contact Form --- */
+.contact-form { max-width:500px; margin:auto; display:flex; flex-direction:column; gap:15px; }
+.contact-form input, .contact-form textarea { padding:10px; border-radius:8px; border:1px solid #ccc; font-size:1em; }
+.contact-form button { padding:12px; background:#2575fc; color:white; border:none; border-radius:8px; cursor:pointer; font-size:1.1em; }
+.contact-form button:hover { background:#6a11cb; }
+
+/* --- Footer --- */
+footer { background:#333; color:white; text-align:center; padding:20px; margin-top:50px; }
+
+/* --- Responsive --- */
+@media(max-width:768px){
+    .members-container{ flex-direction:column; align-items:center; }
+    .slideshow-container,.tree ul{ flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Our Amazing Family</h1>
+    <p>Celebrating Love, Memories & Stories</p>
+</header>
+
+<!-- Navigation -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#members">Members</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#tree">Family Tree</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- About Section -->
+<section id="about">
+    <h2>About Our Family</h2>
+    <p>We are a loving family who enjoys celebrating life together. Our website keeps our memories, events, and stories in one beautiful place.</p>
+</section>
+
+<!-- Family Members Section -->
+<section id="members">
+    <h2>Family Members</h2>
+    <div class="members-container">
+        <div class="member-card"><img src="bloodie.png" alt="bloodie"><h3>first born</h3></div>
+        <div class="member-card"><img src="my poppy.png" alt="my poppy"><h3>second born</h3></div>
+        <div class="member-card"><img src="chubby.png" alt="chubby"><h3>third born</h3></div>
+        <div class="member-card"><img src="comrade.png" alt="comrade"><h3>fourth born</h3></div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery">
+    <h2>Family Gallery</h2>
+    <div class="slideshow-container">
+        <img class="slides fade" src="https://via.placeholder.com/800x400" alt="Event 1">
+        <img class="slides fade" src="https://via.placeholder.com/800x400" alt="Event 2">
+        <img class="slides fade" src="https://via.placeholder.com/800x400" alt="Event 3">
+    </div>
+</section>
+
+<!-- Family Tree Section -->
+<section id="tree">
+    <h2>Interactive Family Tree</h2>
+    <div class="tree">
+        <ul>
+            <li>
+                <div data-name="bloodie" data-photo="bloodie.png" data-info="my bro loves success and talents.">bloodie</div>
+                <ul>
+                    <li>
+                        <div data-name="my poppy" data-photo="my poppy.png" data-info="my bro is a doctor and a sports fan.">my poppy</div>
+                        <ul>
+                            <li><div data-name="chubby" data-photo="chubby.png" data-info="me enjoys painting and reading.">Chubby</div></li>
+                            <li><div data-name="comrade" data-photo="comrade.png" data-info="he loves music and coding.">Comrade</div></li>
+                        </ul>
+                    </li>
+                    
+            
+                    
+                </ul>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- Popup & Overlay -->
+<div class="overlay"></div>
+<div class="member-popup" id="popup">
+    <img src="" alt="Member Photo" id="popup-img">
+    <h3 id="popup-name"></h3>
+    <p id="popup-info"></p>
+    <button class="close-btn" id="close-popup">Close</button>
+</div>
+
+<!-- Contact Section -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Our Amazing Family Website</p>
+    <p><strong>I love my family very much, the words can’t express ❤️</strong></p>
+</footer>
+
+<!-- Slideshow Script -->
+<script>
+let slideIndex=0; showSlides();
+function showSlides(){
+    let i; let slides=document.getElementsByClassName("slides");
+    for(i=0;i<slides.length;i++){ slides[i].style.display="none"; }
+    slideIndex++;
+    if(slideIndex>slides.length){ slideIndex=1; }
+    slides[slideIndex-1].style.display="block";
+    setTimeout(showSlides,3000);
+}
+
+// Popup functionality
+const members=document.querySelectorAll('.tree li div');
+const popup=document.getElementById('popup');
+const overlay=document.querySelector('.overlay');
+const popupImg=document.getElementById('popup-img');
+const popupName=document.getElementById('popup-name');
+const popupInfo=document.getElementById('popup-info');
+const closeBtn=document.getElementById('close-popup');
+
+members.forEach(member=>{
+    member.addEventListener('click',()=>{
+        popupImg.src=member.dataset.photo;
+        popupName.textContent=member.dataset.name;
+        popupInfo.textContent=member.dataset.info;
+        popup.style.display='block';
+        overlay.style.display='block';
+    });
+});
+
+closeBtn.addEventListener('click',()=>{ popup.style.display='none'; overlay.style.display='none'; });
+overlay.addEventListener('click',()=>{ popup.style.display='none'; overlay.style.display='none'; });
+</script>
+
+</body>
+</html>
